@@ -4,125 +4,222 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Entrar · Painel de Despesas</title>
+    <title>Painel de Despesas</title>
   </head>
   <body>
-    <div class="login">
-      <!-- Lado esquerdo: imagem -->
-      <aside class="login__imagem">
-        <div class="login__marca">
-          <p class="sidebar__titulo">Painel de Despesas</p>
-          <h1 class="login__slogan">Controle seus gastos com clareza.</h1>
-          <p class="login__descricao">
-            Registre despesas, acompanhe o total por categoria e gere relatórios do seu período.
-          </p>
+    <div id="app">
+      <aside id="sidebar">
+        <div class="sidebar__usuario">
+          <div>
+            <p class="sidebar__rotulo-total">Olá,</p>
+            <p id="nomeUsuarioLogado" class="sidebar__nome-usuario">...</p>
+          </div>
+          <button type="button" id="botaoSair" class="despesa__botao-excluir">Sair</button>
         </div>
-        <img src="/src/assets/hero.png" class="login__ilustracao" alt="Ilustração do Painel de Despesas" />
+
+        <hr class="sidebar__divisor" />
+
+        <h2 id="sidebarTitulo" class="sidebar__titulo">Resumo</h2>
+
+        <nav class="configuracoes__nav" aria-label="Navegação do painel">
+          <button type="button" id="botaoMostrarResumo" class="botao-secundario">Resumo</button>
+          <button type="button" id="botaoMostrarConfiguracoes" class="botao-secundario">Configurações</button>
+        </nav>
+
+        <p class="sidebar__rotulo-total">Soma total</p>
+        <p id="somaTotalDespesas" class="sidebar__valor-total">R$ 0,00</p>
+
+        <hr class="sidebar__divisor" />
+
+        <p class="sidebar__rotulo-categorias">Totais por categoria</p>
+        <ul id="totaisPorCategoria" class="sidebar__lista-categorias"></ul>
       </aside>
 
-      <!-- Lado direito: formulários -->
-      <main class="login__conteudo">
-        <!-- Login -->
-        <section id="cardLogin" class="card login__card">
-          <h2 class="card__titulo">Entrar</h2>
-          <p class="login__subtitulo">Acesse com seu e-mail e senha.</p>
+      <main id="conteudo">
+        <!-- Criar / Atualizar -->
+        <section id="cardNovaDespesa" class="card">
+          <h2 id="tituloCardDespesa" class="card__titulo">Nova Despesa</h2>
 
-          <p id="mensagemSucessoLogin" class="mensagem-sucesso" hidden></p>
-
-          <form id="formLogin" class="form-nova-despesa" novalidate>
+          <form id="formNovaDespesa" class="form-nova-despesa" novalidate>
             <div class="campo">
-              <label for="emailLogin">E-mail</label>
-              <input type="email" id="emailLogin" name="email" placeholder="voce@email.com" autocomplete="email" />
-            </div>
-
-            <div class="campo">
-              <label for="senhaLogin">Senha</label>
-              <input type="password" id="senhaLogin" name="senha" placeholder="Sua senha" autocomplete="current-password" />
-            </div>
-
-            <button type="submit" id="botaoEntrar" class="botao-adicionar">Entrar</button>
-          </form>
-
-          <p id="mensagemErroLogin" class="mensagem-erro" hidden></p>
-
-          <p class="login__alternar">
-            Ainda não tem conta?
-            <button type="button" id="botaoIrParaCadastro" class="botao-link">Cadastre-se</button>
-          </p>
-        </section>
-
-        <!-- Cadastro -->
-        <section id="cardCadastro" class="card login__card" hidden>
-          <h2 class="card__titulo">Criar conta</h2>
-          <p class="login__subtitulo">Preencha seus dados para começar.</p>
-
-          <form id="formCadastro" class="form-nova-despesa" novalidate>
-            <div class="campo">
-              <label for="nomeCadastro">Nome completo</label>
-              <input type="text" id="nomeCadastro" name="nomeCompleto" placeholder="Ex.: Maria da Silva" autocomplete="name" />
-            </div>
-
-            <div class="campo">
-              <label for="emailCadastro">E-mail</label>
-              <input type="email" id="emailCadastro" name="email" placeholder="voce@email.com" autocomplete="email" />
+              <label for="tituloDespesa">Título</label>
+              <input
+                type="text"
+                id="tituloDespesa"
+                name="titulo"
+                placeholder="Ex.: Mercado do mês"
+              />
             </div>
 
             <div class="campos-lado-a-lado">
               <div class="campo">
-                <label for="telefoneCadastro">Telefone</label>
+                <label for="valorDespesa">Valor</label>
                 <input
-                  type="tel"
-                  id="telefoneCadastro"
-                  name="telefone"
-                  placeholder="(00) 00000-0000"
-                  inputmode="numeric"
-                  autocomplete="tel"
-                  maxlength="15"
+                  type="number"
+                  id="valorDespesa"
+                  name="valor"
+                  placeholder="Ex.: 150,00"
+                  step="0.01"
+                  min="0.01"
                 />
               </div>
 
               <div class="campo">
-                <label for="cpfCadastro">CPF</label>
-                <input
-                  type="text"
-                  id="cpfCadastro"
-                  name="cpf"
-                  placeholder="000.000.000-00"
-                  inputmode="numeric"
-                  maxlength="14"
-                />
+                <label for="dataDespesa">Data</label>
+                <input type="date" id="dataDespesa" name="data" />
               </div>
             </div>
 
             <div class="campo">
-              <label for="senhaCadastro">Senha</label>
-              <input
-                type="password"
-                id="senhaCadastro"
-                name="senha"
-                placeholder="Crie uma senha"
-                autocomplete="new-password"
-                aria-describedby="regrasSenha"
-              />
-              <ul id="regrasSenha" class="regras-senha">
-                <li id="regraTamanhoSenha" class="regras-senha__item">Mínimo de 6 caracteres</li>
-                <li id="regraEspecialSenha" class="regras-senha__item">Pelo menos 1 caractere especial (! @ # $ % …)</li>
-              </ul>
+              <label for="categoriaDespesa">Categoria</label>
+              <select id="categoriaDespesa" name="categoria">
+                <option value="" disabled selected>Selecione uma categoria</option>
+                <option value="Alimentos">Alimentos</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Lazer">Lazer</option>
+                <option value="Saude">Saúde</option>
+                <option value="Cartao">Cartão de Crédito</option>
+                <option value="Outros">Outros</option>
+              </select>
             </div>
 
-            <button type="submit" id="botaoCadastrar" class="botao-adicionar">Criar conta</button>
+            <div class="form__botoes">
+              <button type="submit" id="botaoAdicionarDespesa" class="botao-adicionar">
+                Adicionar despesa
+              </button>
+              <button type="button" id="botaoCancelarEdicao" class="botao-secundario" hidden>
+                Cancelar
+              </button>
+            </div>
           </form>
 
-          <p id="mensagemErroCadastro" class="mensagem-erro" hidden></p>
+          <p id="mensagemErroValidacao" class="mensagem-erro" hidden></p>
+        </section>
 
-          <p class="login__alternar">
-            Já tem conta?
-            <button type="button" id="botaoIrParaLogin" class="botao-link">Entrar</button>
+        <!-- Listagem / Excluir -->
+        <section id="cardListaDespesas" class="card">
+          <h2 class="card__titulo">Despesas</h2>
+
+          <ul id="listaDespesas" class="lista-despesas"></ul>
+
+          <p id="mensagemListaVazia" class="mensagem-vazia">
+            Nenhuma despesa cadastrada ainda.
           </p>
+        </section>
+
+        <!-- Relatório -->
+        <section id="cardRelatorio" class="card">
+          <h2 class="card__titulo">Relatório de Despesas</h2>
+
+          <form id="formRelatorio" class="filtros-relatorio" novalidate>
+            <div class="campo">
+              <label for="categoriaRelatorio">Categoria</label>
+              <select id="categoriaRelatorio" name="categoria">
+                <option value="">Todas</option>
+                <option value="Alimentos">Alimentos</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Lazer">Lazer</option>
+                <option value="Saude">Saúde</option>
+                <option value="Cartao">Cartão de Crédito</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="dataInicioRelatorio">De</label>
+              <input type="date" id="dataInicioRelatorio" name="dataInicio" />
+            </div>
+
+            <div class="campo">
+              <label for="dataFimRelatorio">Até</label>
+              <input type="date" id="dataFimRelatorio" name="dataFim" />
+            </div>
+
+            <div class="form__botoes filtros-relatorio__botoes">
+              <button type="submit" id="botaoGerarRelatorio" class="botao-adicionar">Gerar relatório</button>
+              <button type="button" id="botaoLimparRelatorio" class="botao-secundario">Limpar</button>
+            </div>
+          </form>
+
+          <p id="mensagemErroRelatorio" class="mensagem-erro" hidden></p>
+
+          <div id="resultadoRelatorio" class="relatorio" hidden>
+            <div class="relatorio__indicadores">
+              <div class="relatorio__indicador">
+                <p class="sidebar__rotulo-total">Quantidade</p>
+                <p id="quantidadeRelatorio" class="relatorio__numero">0</p>
+              </div>
+              <div class="relatorio__indicador">
+                <p class="sidebar__rotulo-total">Total no período</p>
+                <p id="totalRelatorio" class="relatorio__numero relatorio__numero--destaque">R$ 0,00</p>
+              </div>
+            </div>
+
+            <div class="relatorio__tabela-container">
+              <table class="relatorio__tabela">
+                <thead>
+                  <tr>
+                    <th scope="col">Data</th>
+                    <th scope="col">Título</th>
+                    <th scope="col">Categoria</th>
+                    <th scope="col" class="relatorio__coluna-valor">Valor</th>
+                  </tr>
+                </thead>
+                <tbody id="linhasRelatorio"></tbody>
+              </table>
+            </div>
+
+            <p id="mensagemRelatorioVazio" class="mensagem-vazia" hidden>
+              Nenhuma despesa encontrada para os filtros selecionados.
+            </p>
+          </div>
+        </section>
+
+        <section id="cardConfiguracoes" class="card configuracoes" hidden>
+          <div class="configuracoes__cabecalho">
+            <h2 class="card__titulo">Configurações</h2>
+            <button type="button" id="botaoVoltarResumo" class="botao-secundario">Voltar ao resumo</button>
+          </div>
+
+          <section class="configuracoes__secao" aria-labelledby="tituloAparencia">
+            <h3 id="tituloAparencia">Aparência</h3>
+            <p class="configuracoes__descricao">Escolha como o painel será exibido neste navegador.</p>
+            <div class="campo configuracoes__campo-tema">
+              <label for="temaPainel">Tema</label>
+              <select id="temaPainel" name="tema">
+                <option value="original">Padrão atual</option>
+                <option value="claro">Claro</option>
+                <option value="escuro">Escuro</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="configuracoes__secao" aria-labelledby="tituloMeuPerfil">
+            <h3 id="tituloMeuPerfil">Meu perfil</h3>
+            <p class="configuracoes__descricao">Atualize os dados usados na sua conta.</p>
+            <form id="formPerfil" class="configuracoes__formulario" novalidate>
+              <div class="campo">
+                <label for="perfilNome">Nome completo</label>
+                <input id="perfilNome" name="nomeCompleto" type="text" autocomplete="name" required />
+              </div>
+              <div class="campo">
+                <label for="perfilEmail">E-mail</label>
+                <input id="perfilEmail" name="email" type="email" autocomplete="email" required />
+              </div>
+              <div class="campo">
+                <label for="perfilTelefone">Telefone</label>
+                <input id="perfilTelefone" name="telefone" type="tel" autocomplete="tel" required />
+              </div>
+              <div class="form__botoes">
+                <button type="submit" id="botaoSalvarPerfil" class="botao-adicionar">Salvar perfil</button>
+              </div>
+              <p id="mensagemPerfil" class="configuracoes__mensagem" role="status" aria-live="polite" hidden></p>
+            </form>
+          </section>
         </section>
       </main>
     </div>
 
-    <script type="module" src="/src/login.ts"></script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

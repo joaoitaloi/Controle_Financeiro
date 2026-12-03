@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+
+# Banco JSON temporário (contém dados pessoais e hashes de senha)
+server/dados/banco.json
 
 # Editor directories and files
 .vscode/*
